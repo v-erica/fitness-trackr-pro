@@ -10,16 +10,16 @@ export default function ActivityDetails() {
   const navigate = useNavigate();
   const [activity, setActivity] = useState(null);
 
-  const syncActivity = async () => {
-    try {
-      const data = await getActivity(id);
-      setActivity(data);
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-
   useEffect(() => {
+    const syncActivity = async () => {
+      try {
+        const data = await getActivity(id);
+        setActivity(data);
+      } catch (e) {
+        setError(e.message);
+      }
+    };
+
     syncActivity();
   }, [id]);
 
