@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { getRoutines } from "../api/routines";
+import { useAuth } from "../auth/AuthContext";
 
 import RoutineList from "./RoutineList";
 import RoutineForm from "./RoutineForm";
 
 export default function RoutinesPage() {
   const [routines, setRoutines] = useState([]);
+  const { token } = useAuth();
 
   const syncRoutines = async () => {
     const data = await getRoutines();
@@ -20,7 +22,7 @@ export default function RoutinesPage() {
     <>
       <h1>Routines</h1>
       <RoutineList routines={routines} syncRoutines={syncRoutines} />
-      <RoutineForm syncRoutines={syncRoutines} />
+      {token && <RoutineForm syncRoutines={syncRoutines} />}
     </>
   );
 }
